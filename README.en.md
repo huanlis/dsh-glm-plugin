@@ -10,7 +10,7 @@ A quota panel for the GLM Coding Plan (Zhipu AI), as an OpenCode Desktop plugin.
 
 It adds a **GLM Quota** tab to the right sidebar of the desktop GUI. Tabs at the top switch between **Overview / Personal plan / Team plan**: the overview shows each plan's progress and usage trend as donut and line charts, and every plan gets its own page with limit progress bars, reset countdowns, and its own usage for today and the last 7 / 30 days (tokens, cache hit rate, breakdown by model). It also adds a sidebar + menu launcher and a titlebar usage pill (hover for each plan's percentage, click to open the panel).
 
-![GLM quota panel: overview, personal plan, team plan](https://cdn.jsdelivr.net/gh/huanlis/opencode-glm-plugin@main/assets/panel-tabs.en.png)
+![GLM quota panel: overview, personal plan, team plan](https://raw.githubusercontent.com/huanlis/opencode-glm-plugin/main/assets/panel-tabs.en.png)
 
 ## Install
 
@@ -61,7 +61,7 @@ When an account has both a personal and a team plan, the plugin finds and shows 
 
 `organization` is the console's organization ID (「组织ID」) and `project` is the team project's project ID (「项目ID」). Both are on the [organization management page](https://bigmodel.cn/usercenter/proj-mgmt/org-mgmt) — switch to the team's organization at the top left first:
 
-![Organization ID and project ID on the console's organization management page](https://cdn.jsdelivr.net/gh/huanlis/opencode-glm-plugin@main/assets/org-mgmt.png)
+![Organization ID and project ID on the console's organization management page](https://raw.githubusercontent.com/huanlis/opencode-glm-plugin/main/assets/org-mgmt.png)
 
 For full control (several teams, custom names, or only some plans), list them explicitly in a `plans` array. When it is set, nothing is discovered automatically:
 
