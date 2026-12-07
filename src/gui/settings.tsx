@@ -171,6 +171,7 @@ export function SettingsScreen() {
                   {ctx.t("settings.org.page")}
                 </ctx.ui.Button>
               </ctx.ui.Tooltip>
+              {ctx.t("settings.org.pageSuffix")}
             </span>
           }
         >

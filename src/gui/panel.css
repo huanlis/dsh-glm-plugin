@@ -486,7 +486,6 @@
 .glmq-settings-inline {
   display: flex;
   align-items: baseline;
-  gap: 6px;
   flex-wrap: wrap;
 }
 
