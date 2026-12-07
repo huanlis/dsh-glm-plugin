@@ -64,7 +64,19 @@ const modules = {
   "solid-js": solidStub,
   "solid-js/web": makeInert("solid-js/web"),
   "solid-js/store": makeInert("solid-js/store"),
-  effect: { Schema: new Proxy({}, { get: () => ({}) }) },
+  effect: {
+    Schema: new Proxy(
+      {},
+      {
+        get: (_t, key) => {
+          // `Schema.Unknown` is used as an opaque codec value; constructors
+          // like `Schema.Struct` return schema-ish objects.
+          if (key === "Unknown") return { _tag: "Unknown" }
+          return (...args) => ({ _schema: String(key), args })
+        },
+      },
+    ),
+  },
   "@opencode/plugin/gui": guiStub,
   electron: makeInert("electron"),
 }

@@ -5,13 +5,23 @@ import { fetchSnapshot, keyInfo, readOptions, withGuiOverrides, type Snapshot } 
 
 const MIN_INTERVAL_MS = 90_000
 
+/** What the settings page saves: "" / 0 mean "inherit from opencode.json". */
+const GuiSettingsSchema = Schema.Struct({
+  organization: Schema.String,
+  project: Schema.String,
+  planType: Schema.Number,
+})
+
 export const main: Plugin.MainSetup = (ctx) => {
   let cache: Snapshot | undefined
   let inflight: Promise<Snapshot> | undefined
 
   /** GUI overrides, persisted by the host and read synchronously here. */
-  const guiStore = ctx.storage.store("settings", { schema: Schema.Unknown, initial: {} })
-  const gui = () => (guiStore.value ?? {}) as { organization?: string; project?: string; planType?: number }
+  const guiStore = ctx.storage.store("settings", {
+    schema: GuiSettingsSchema,
+    initial: { organization: "", project: "", planType: 0 },
+  })
+  const gui = () => guiStore.value as { organization: string; project: string; planType: number }
 
   /** The options the next fetch runs with: file options + GUI overrides, field by field. */
   const effectiveOptions = () => withGuiOverrides(ctx.options, gui())
@@ -41,7 +51,7 @@ export const main: Plugin.MainSetup = (ctx) => {
       effective: {
         organization: guiValue.organization?.trim() || file.organization,
         project: guiValue.project?.trim() || file.project,
-        planType: guiValue.planType ?? file.planType,
+        planType: guiValue.planType || file.planType,
         plansManaged: (file.plans?.length ?? 0) > 0,
       },
       key: keyInfo(effectiveOptions()),
@@ -54,10 +64,11 @@ export const main: Plugin.MainSetup = (ctx) => {
     settings: () => Promise.resolve(settingsState()),
     save: (input) => {
       const raw = (input ?? {}) as Record<string, unknown>
-      const planType = raw.planType === 1 || raw.planType === 2 ? raw.planType : undefined
+      const picked = typeof raw.planType === "number" ? raw.planType : 0
+      const planType = picked === 1 || picked === 2 ? picked : 0
       guiStore.set({
-        organization: typeof raw.organization === "string" && raw.organization.trim() ? raw.organization.trim() : undefined,
-        project: typeof raw.project === "string" && raw.project.trim() ? raw.project.trim() : undefined,
+        organization: typeof raw.organization === "string" ? raw.organization.trim() : "",
+        project: typeof raw.project === "string" ? raw.project.trim() : "",
         planType,
       })
       cache = undefined // the next snapshot fetch runs with the new settings

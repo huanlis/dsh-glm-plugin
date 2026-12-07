@@ -188,7 +188,7 @@ export function withGuiOverrides(
     ...options,
     organization: gui?.organization?.trim() || options.organization,
     project: gui?.project?.trim() || options.project,
-    planType: gui?.planType ?? options.planType,
+    planType: gui?.planType || options.planType,
   }
 }
 

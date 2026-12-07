@@ -41,7 +41,10 @@ export function SettingsScreen() {
       setOrg(s.gui.organization ?? "")
       setProject(s.gui.project ?? "")
       setPlanType(s.gui.planType === 1 ? "1" : s.gui.planType === 2 ? "2" : "auto")
-    })().catch(() => setStatus({ ok: false, text: ctx.t("settings.load.error") }))
+    })().catch((cause) => {
+      const detail = cause instanceof Error ? `${cause.name}: ${cause.message}` : JSON.stringify(cause) ?? String(cause)
+      setStatus({ ok: false, text: `${ctx.t("settings.load.error")}: ${detail || "(无信息)"}` })
+    })
   })
 
   const plansManaged = () => state()?.effective.plansManaged ?? false
@@ -63,10 +66,12 @@ export function SettingsScreen() {
   const planTypeText = (v: number | undefined) =>
     v === 1 ? ctx.t("settings.state.planType.personal") : v === 2 ? ctx.t("settings.state.planType.team") : ctx.t("settings.state.planType.auto")
 
+  const short = (v: string | undefined) => (v && v.length > 18 ? `${v.slice(0, 14)}…` : v || "—")
+
   const effectiveLine = () => {
     const e = state()?.effective
     if (!e) return "…"
-    return `${e.organization || "—"} · ${e.project || "—"} · ${planTypeText(e.planType)}`
+    return `${short(e.organization)} · ${short(e.project)} · ${planTypeText(e.planType)}`
   }
 
   const sourceLine = () => {
@@ -133,8 +138,7 @@ export function SettingsScreen() {
         </ctx.ui.SettingsRow>
         <ctx.ui.SettingsRow id="quota-effective" title={ctx.t("settings.state.effective")} description={effectiveLine()}>
           <span class="glmq-settings-badge">{sourceLine()}</span>
-        </ctx.ui.SettingsRow>
-        <ctx.ui.SettingsRow id="quota-version" title={ctx.t("settings.state.version")} description={pkg.version}>
+        </ctx.ui.SettingsRow>        <ctx.ui.SettingsRow id="quota-version" title={ctx.t("settings.state.version")} description={pkg.version}>
           <span />
         </ctx.ui.SettingsRow>
       </ctx.ui.SettingsSection>
@@ -164,10 +168,22 @@ export function SettingsScreen() {
         }
       >
         <ctx.ui.SettingsRow id="quota-org" title={ctx.t("settings.org")} description={ctx.t("settings.org.hint")}>
-          <ctx.ui.TextInput value={org()} onInput={setOrg} placeholder="org-…" label={ctx.t("settings.org")} disabled={plansManaged()} />
+          <ctx.ui.TextInput
+            value={org()}
+            onInput={setOrg}
+            placeholder={state()?.effective.organization || "org-…"}
+            label={ctx.t("settings.org")}
+            disabled={plansManaged()}
+          />
         </ctx.ui.SettingsRow>
         <ctx.ui.SettingsRow id="quota-project" title={ctx.t("settings.project")} description={ctx.t("settings.project.hint")}>
-          <ctx.ui.TextInput value={project()} onInput={setProject} placeholder="proj_…" label={ctx.t("settings.project")} disabled={plansManaged()} />
+          <ctx.ui.TextInput
+            value={project()}
+            onInput={setProject}
+            placeholder={state()?.effective.project || "proj_…"}
+            label={ctx.t("settings.project")}
+            disabled={plansManaged()}
+          />
         </ctx.ui.SettingsRow>
         <ctx.ui.SettingsRow id="quota-plantype" title={ctx.t("settings.planType")} description={ctx.t("settings.planType.hint")}>
           <ctx.ui.Select
