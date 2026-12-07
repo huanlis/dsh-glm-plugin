@@ -482,6 +482,26 @@
   color: var(--v2-text-text-faint);
 }
 
+/* The description line with an inline link button. */
+.glmq-settings-inline {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.glmq-settings-link {
+  padding: 0;
+  height: auto;
+  min-height: 0;
+  font-size: 11px;
+  color: var(--v2-icon-icon-accent);
+}
+
+.glmq-settings-link:hover {
+  text-decoration: underline;
+}
+
 .glmq-settings-verify {
   display: flex;
   flex-wrap: wrap;

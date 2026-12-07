@@ -159,14 +159,19 @@ export function SettingsScreen() {
           id="quota-org"
           title={ctx.t("settings.org")}
           description={
-            <>
+            <span class="glmq-settings-inline">
               {ctx.t("settings.org.hint")}
               <ctx.ui.Tooltip value={ctx.t("settings.org.pageHint")}>
-                <ctx.ui.Button variant="ghost" size="small" onClick={() => ctx.system.openExternal(ORG_PAGE)}>
+                <ctx.ui.Button
+                  variant="ghost"
+                  size="small"
+                  class="glmq-settings-link"
+                  onClick={() => ctx.system.openExternal(ORG_PAGE)}
+                >
                   {ctx.t("settings.org.page")}
                 </ctx.ui.Button>
               </ctx.ui.Tooltip>
-            </>
+            </span>
           }
         >
           <ctx.ui.TextInput
