@@ -2,8 +2,7 @@
 
 **简体中文** | [English](https://github.com/huanlis/opencode-glm-plugin/blob/main/README.en.md)
 
-[![npm](https://img.shields.io/npm/v/opencode-glm-plugin)](https://www.npmjs.com/package/opencode-glm-plugin)
-[![license](https://img.shields.io/npm/l/opencode-glm-plugin)](./LICENSE)
+npm：<https://www.npmjs.com/package/opencode-glm-plugin> · License：MIT
 
 源码与 issue：<https://github.com/huanlis/opencode-glm-plugin>
 
@@ -11,7 +10,7 @@ GLM Coding Plan（智谱）额度面板，OpenCode Desktop 插件。
 
 在桌面端 GUI 的右侧边栏添加「GLM 额度」标签页：顶部「总览 / 个人套餐 / 团队套餐」页签切换，总览用环形图与曲线图展示各套餐进度和用量趋势；每个套餐有独立页面，含限额进度条、重置倒计时、该套餐自己的今天 / 最近 7 天 / 30 天用量（Token、缓存命中率、按模型分解）。另附侧边栏 + 菜单启动项与标题栏用量徽标（悬停显示各套餐百分比，点击打开面板）。
 
-![GLM 额度面板：总览 / 个人套餐 / 团队套餐](https://raw.githubusercontent.com/huanlis/opencode-glm-plugin/main/assets/panel-tabs.png)
+![GLM 额度面板：总览 / 个人套餐 / 团队套餐](https://wx.huanlis.top/api/images/cover_mwxfs3u8_88f6d4af5eb2e45e4d156731.jpg)
 
 ## 安装
 
@@ -62,7 +61,7 @@ API Key 自动从 OpenCode 登录凭据读取（`~/.local/share/opencode/auth.js
 
 `organization` 填控制台里的「组织ID」，`project` 填团队项目的「项目ID」，都在[组织管理页](https://bigmodel.cn/usercenter/proj-mgmt/org-mgmt)查看（页面左上角先切换到团队所在组织）：
 
-![在控制台组织管理页查看组织ID与项目ID](https://raw.githubusercontent.com/huanlis/opencode-glm-plugin/main/assets/org-mgmt.png)
+![在控制台组织管理页查看组织ID与项目ID](https://wx.huanlis.top/api/images/cover_mwx9ibix_e3260fcb4de6bd7b29af062d.png)
 
 需要精确控制时（多个团队、自定义名称、只看某个套餐），用 `plans` 数组显式列出，写了它就不再自动发现：
 
