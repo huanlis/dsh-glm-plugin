@@ -18,6 +18,9 @@ type VerifyRow = { title: string; level?: string; ok: boolean; message?: string 
 
 const errorText = (cause: unknown) => (cause instanceof Error ? cause.message : String(cause))
 
+/** Where the console shows organization and project IDs. */
+const ORG_PAGE = "https://bigmodel.cn/usercenter/proj-mgmt/org-mgmt"
+
 /** 设置 → GLM 额度：套餐上下文的图形化配置，保存即生效。 */
 export function SettingsScreen() {
   const ctx = usePlugin<typeof definition>()
@@ -149,11 +152,23 @@ export function SettingsScreen() {
             <Show when={plansManaged()}>
               <div class="glmq-settings-hint">{ctx.t("settings.source.plans")}</div>
             </Show>
-            <div class="glmq-settings-hint">{ctx.t("settings.org.hint")}</div>
           </>
         }
       >
-        <ctx.ui.SettingsRow id="quota-org" title={ctx.t("settings.org")} description={ctx.t("settings.org.hint")}>
+        <ctx.ui.SettingsRow
+          id="quota-org"
+          title={ctx.t("settings.org")}
+          description={
+            <>
+              {ctx.t("settings.org.hint")}
+              <ctx.ui.Tooltip value={ctx.t("settings.org.pageHint")}>
+                <ctx.ui.Button variant="ghost" size="small" onClick={() => ctx.system.openExternal(ORG_PAGE)}>
+                  {ctx.t("settings.org.page")}
+                </ctx.ui.Button>
+              </ctx.ui.Tooltip>
+            </>
+          }
+        >
           <ctx.ui.TextInput
             value={org()}
             onInput={setOrg}
