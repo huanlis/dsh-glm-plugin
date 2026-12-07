@@ -87,8 +87,35 @@ console.log("i18n locales:", Object.keys(plugin.i18n ?? {}))
 // ---- Real main() flow ----
 async function testMain() {
   let provided = null
+  const stores = {}
   const ctx = {
     options: {},
+    log: { write() {} },
+    storage: {
+      store(key, options) {
+        if (stores[key]) return stores[key]
+        const state = { value: structuredClone(options.initial) }
+        const handle = {
+          get value() {
+            return structuredClone(state.value)
+          },
+          set(next) {
+            state.value = structuredClone(next)
+          },
+          update(fn) {
+            state.value = structuredClone(fn(state.value))
+          },
+          remove() {
+            state.value = structuredClone(options.initial)
+          },
+        }
+        stores[key] = handle
+        return handle
+      },
+      remove(key) {
+        delete stores[key]
+      },
+    },
     provide(_token, impl) {
       provided = impl
       return { changed() {}, emit() {}, dispose() {} }
@@ -96,6 +123,13 @@ async function testMain() {
   }
   const cleanup = plugin.main(ctx)
   console.log("main returned cleanup:", typeof cleanup)
+  const settings1 = await provided.settings()
+  console.log(
+    "settings: gui=", JSON.stringify(settings1.gui),
+    "| effective=", JSON.stringify(settings1.effective),
+    "| key=", JSON.stringify(settings1.key),
+  )
+  await provided.save({ organization: "", project: "", planType: 0 })
   const snap = await provided.snapshot()
   console.log("snapshot status:", snap.status, "| plans:", (snap.plans ?? []).length)
   for (const plan of snap.plans ?? []) {

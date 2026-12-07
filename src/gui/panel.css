@@ -445,3 +445,70 @@
   color: var(--v2-text-text-faint);
   padding: 0 2px;
 }
+
+/* ---------- settings page ---------- */
+
+.glmq-settings-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--icon-success-base, #46a758) 14%, transparent);
+  color: var(--icon-success-base, #46a758);
+}
+
+.glmq-settings-badge-bad {
+  background: color-mix(in srgb, var(--icon-critical-base, #e5484d) 14%, transparent);
+  color: var(--icon-critical-base, #e5484d);
+}
+
+.glmq-settings-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.glmq-settings-status {
+  font-size: 11px;
+  color: var(--v2-text-text-muted);
+}
+
+.glmq-settings-status-bad {
+  color: var(--icon-critical-base, #e5484d);
+}
+
+.glmq-settings-hint {
+  font-size: 10px;
+  color: var(--v2-text-text-faint);
+}
+
+.glmq-settings-verify {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 11px;
+  min-width: 0;
+}
+
+.glmq-settings-verify-mark {
+  font-weight: 700;
+  color: var(--icon-success-base, #46a758);
+}
+
+.glmq-settings-verify-bad {
+  color: var(--icon-critical-base, #e5484d);
+}
+
+.glmq-settings-verify-name {
+  color: var(--v2-text-text-base);
+  white-space: nowrap;
+}
+
+.glmq-settings-verify-msg {
+  color: var(--v2-text-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  flex: 1;
+}

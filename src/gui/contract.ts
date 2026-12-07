@@ -13,5 +13,9 @@ export const GlmQuota = Ipc.define({
     snapshot: { output: Schema.Unknown },
     /** Forces a fetch, bypassing the throttle. */
     refresh: { output: Schema.Unknown },
+    /** The current settings state: GUI values, file options and what took effect. */
+    settings: { output: Schema.Unknown },
+    /** Saves the GUI settings (org / project / planType) and returns the merged state. */
+    save: { input: Schema.Unknown, output: Schema.Unknown },
   },
 })

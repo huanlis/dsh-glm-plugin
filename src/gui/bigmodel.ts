@@ -156,6 +156,42 @@ function authProviderId(options: GlmOptions): string | undefined {
   return readAuthKey()?.provider
 }
 
+/**
+ * Where the API key comes from, for the settings page to display. Only the
+ * source is reported, never the key itself.
+ */
+export function keyInfo(rawOptions: unknown): {
+  present: boolean
+  source: "options" | "env" | "auth" | "none"
+  provider?: string
+} {
+  const options = readOptions(rawOptions)
+  if (options.apiKey) return { present: true, source: "options" }
+  if (readEnvKey()) return { present: true, source: "env" }
+  const fromAuth = readAuthKey()
+  if (fromAuth) return { present: true, source: "auth", provider: fromAuth.provider }
+  return { present: false, source: "none" }
+}
+
+/**
+ * Layers the settings page's values on top of the file options, field by
+ * field: an empty GUI field inherits the file value. A file `plans` array
+ * manages plans itself, so the three context fields are not overridden.
+ */
+export function withGuiOverrides(
+  rawOptions: unknown,
+  gui: { organization?: string; project?: string; planType?: number } | undefined,
+): unknown {
+  const options = readOptions(rawOptions)
+  if (options.plans?.length) return options
+  return {
+    ...options,
+    organization: gui?.organization?.trim() || options.organization,
+    project: gui?.project?.trim() || options.project,
+    planType: gui?.planType ?? options.planType,
+  }
+}
+
 function readEnvKey(): string | undefined {
   for (const name of ["GLM_API_KEY", "ZHIPU_CODING_PLAN_API_KEY", "ZHIPUAI_CODING_PLAN_API_KEY", "ZAI_CODING_CN_API_KEY"]) {
     const value = process.env[name]

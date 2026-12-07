@@ -1,9 +1,10 @@
 import { onCleanup } from "solid-js"
-import { Panel, Style, TitlebarItem, MenuItem, type PanelTab, type Plugin } from "@opencode/plugin/gui"
+import { Panel, Style, TitlebarItem, MenuItem, SettingsPage, type PanelTab, type Plugin } from "@opencode/plugin/gui"
 import type { definition } from "./definition"
 import { GlmQuota } from "./contract"
 import { quotaState } from "./state"
 import { QuotaPanel } from "./panel"
+import { SettingsScreen } from "./settings"
 import { PANEL_WIDTH, planHeadlines, planTag } from "./view"
 import css from "./panel.css?inline"
 
@@ -103,5 +104,12 @@ export const setup: Plugin.Setup<typeof definition> = (ctx) => {
       busy: quotaState.busy(),
       run: openPanel,
     }
+  })
+
+  ctx.add(SettingsPage, {
+    id: "quota",
+    title: ctx.t("settings.title"),
+    entries: [{ id: "quota", title: ctx.t("settings.title"), description: ctx.t("settings.description"), keywords: "glm quota" }],
+    render: () => <SettingsScreen />,
   })
 }

@@ -26,6 +26,8 @@ opencode plugin add opencode-glm-plugin@latest
 }
 ```
 
+配置还可以在桌面端 **设置 → GLM 额度** 页完成：组织 ID、项目 ID、套餐类型，保存即生效，无需重启；`plans` 数组等高级配置仍在 opencode.json。
+
 `@latest` 让 OpenCode 在启动时检查更新（每 24 小时一次）；只写包名则会停在已安装的版本。
 
 装好后打开桌面端：**Settings → Extensions → Plugins** 里能看到它，侧边栏 **+ 菜单 → GLM 额度**，或点标题栏徽标。

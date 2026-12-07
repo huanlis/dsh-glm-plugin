@@ -26,6 +26,8 @@ Or add it to the global `~/.config/opencode/opencode.json` directly:
 }
 ```
 
+Settings can also be finished in the desktop app under **Settings → GLM Quota**: organization ID, project ID and plan type, effective at once; advanced options like the `plans` array stay in opencode.json.
+
 `@latest` makes OpenCode check for updates on startup (once every 24 hours); a bare package name stays on the installed version.
 
 Then open the desktop app: it shows up under **Settings → Extensions → Plugins**. Open the panel from the sidebar **+ menu → GLM Quota**, or by clicking the titlebar pill.
