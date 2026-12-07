@@ -484,9 +484,17 @@
 
 .glmq-settings-verify {
   display: flex;
-  align-items: baseline;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 4px 14px;
   font-size: 11px;
+  color: var(--v2-text-text-muted);
+  min-width: 0;
+}
+
+.glmq-settings-verify-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
   min-width: 0;
 }
 
@@ -497,18 +505,4 @@
 
 .glmq-settings-verify-bad {
   color: var(--icon-critical-base, #e5484d);
-}
-
-.glmq-settings-verify-name {
-  color: var(--v2-text-text-base);
-  white-space: nowrap;
-}
-
-.glmq-settings-verify-msg {
-  color: var(--v2-text-text-muted);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  min-width: 0;
-  flex: 1;
 }

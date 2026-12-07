@@ -4,7 +4,6 @@ import { GlmQuota } from "./contract"
 import type { definition } from "./definition"
 import type { PlanQuota } from "./bigmodel"
 import { planTitle } from "./view"
-import pkg from "../../package.json"
 
 type SettingsState = {
   gui: { organization: string; project: string; planType: number }
@@ -49,30 +48,8 @@ export function SettingsScreen() {
 
   const plansManaged = () => state()?.effective.plansManaged ?? false
 
-  const keyLine = () => {
-    const k = state()?.key
-    if (!k) return "…"
-    if (!k.present) return ctx.t("settings.key.none")
-    const source =
-      k.source === "options"
-        ? ctx.t("settings.key.source.options")
-        : k.source === "env"
-          ? ctx.t("settings.key.source.env")
-          : ctx.t("settings.key.source.auth")
-    const provider = k.source === "auth" && k.provider ? ` (${k.provider})` : ""
-    return `${ctx.t("settings.key.ready")} · ${source}${provider}`
-  }
-
   const planTypeText = (v: number | undefined) =>
     v === 1 ? ctx.t("settings.state.planType.personal") : v === 2 ? ctx.t("settings.state.planType.team") : ctx.t("settings.state.planType.auto")
-
-  const short = (v: string | undefined) => (v && v.length > 18 ? `${v.slice(0, 14)}…` : v || "—")
-
-  const effectiveLine = () => {
-    const e = state()?.effective
-    if (!e) return "…"
-    return `${short(e.organization)} · ${short(e.project)} · ${planTypeText(e.planType)}`
-  }
 
   const sourceLine = () => {
     const s = state()
@@ -127,22 +104,6 @@ export function SettingsScreen() {
 
   return (
     <ctx.ui.SettingsLayout title={ctx.t("settings.title")} description={ctx.t("settings.description")}>
-      <ctx.ui.SettingsSection title={ctx.t("settings.state.title")}>
-        <ctx.ui.SettingsRow id="quota-key" title={ctx.t("settings.state.key")} description={keyLine()}>
-          <Show
-            when={state()?.key.present}
-            fallback={<span class="glmq-settings-badge glmq-settings-badge-bad">{ctx.t("settings.key.missing")}</span>}
-          >
-            <span class="glmq-settings-badge glmq-settings-badge-ok">{ctx.t("settings.key.ok")}</span>
-          </Show>
-        </ctx.ui.SettingsRow>
-        <ctx.ui.SettingsRow id="quota-effective" title={ctx.t("settings.state.effective")} description={effectiveLine()}>
-          <span class="glmq-settings-badge">{sourceLine()}</span>
-        </ctx.ui.SettingsRow>        <ctx.ui.SettingsRow id="quota-version" title={ctx.t("settings.state.version")} description={pkg.version}>
-          <span />
-        </ctx.ui.SettingsRow>
-      </ctx.ui.SettingsSection>
-
       <ctx.ui.SettingsSection
         title={ctx.t("settings.context.title")}
         footer={
@@ -160,8 +121,33 @@ export function SettingsScreen() {
                 {ctx.t("settings.save")}
               </ctx.ui.Button>
             </div>
+            <Show when={state() && !state()!.key.present}>
+              <div class="glmq-settings-status glmq-settings-status-bad">{ctx.t("settings.key.none")}</div>
+            </Show>
+            <div class="glmq-settings-hint">
+              {sourceLine()}
+              {state()?.effective.planType !== undefined ? ` · ${planTypeText(state()!.effective.planType)}` : ""}
+            </div>
+            <Show when={verified()}>
+              <div class="glmq-settings-verify">
+                <For each={plans()}>
+                  {(row) => (
+                    <span class="glmq-settings-verify-item">
+                      <span class="glmq-settings-verify-mark" classList={{ "glmq-settings-verify-bad": !row.ok }}>
+                        {row.ok ? "✓" : "✗"}
+                      </span>
+                      <span>
+                        {row.title}
+                        {row.level ? ` ${row.level}` : ""}
+                      </span>
+                      <Show when={row.message}>：{row.message}</Show>
+                    </span>
+                  )}
+                </For>
+              </div>
+            </Show>
             <Show when={plansManaged()}>
-              <div class="glmq-settings-status">{ctx.t("settings.source.plans")}</div>
+              <div class="glmq-settings-hint">{ctx.t("settings.source.plans")}</div>
             </Show>
             <div class="glmq-settings-hint">{ctx.t("settings.org.hint")}</div>
           </>
@@ -197,29 +183,6 @@ export function SettingsScreen() {
             label={ctx.t("settings.planType")}
           />
         </ctx.ui.SettingsRow>
-      </ctx.ui.SettingsSection>
-
-      <ctx.ui.SettingsSection title={ctx.t("settings.verify.title")} footer={<div class="glmq-settings-hint">{ctx.t("settings.verify.hint")}</div>}>
-        <Show when={verified()} fallback={<div class="glmq-none">{ctx.t("settings.verify.none")}</div>}>
-          <For each={plans()}>
-            {(row) => (
-              <div class="glmq-settings-verify">
-                <span class="glmq-settings-verify-mark" classList={{ "glmq-settings-verify-bad": !row.ok }}>
-                  {row.ok ? "✓" : "✗"}
-                </span>
-                <span class="glmq-settings-verify-name">
-                  {row.title}
-                  <Show when={row.level}>
-                    <span class="glmq-level">{row.level}</span>
-                  </Show>
-                </span>
-                <Show when={row.message}>
-                  <span class="glmq-settings-verify-msg">{row.message}</span>
-                </Show>
-              </div>
-            )}
-          </For>
-        </Show>
       </ctx.ui.SettingsSection>
     </ctx.ui.SettingsLayout>
   )
