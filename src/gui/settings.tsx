@@ -4,6 +4,7 @@ import { GlmQuota } from "./contract"
 import type { definition } from "./definition"
 import type { PlanQuota } from "./bigmodel"
 import { planTitle } from "./view"
+import pkg from "../../package.json"
 
 type SettingsState = {
   gui: { organization: string; project: string; planType: number }
@@ -203,6 +204,12 @@ export function SettingsScreen() {
             onChange={setPlanType}
             label={ctx.t("settings.planType")}
           />
+        </ctx.ui.SettingsRow>
+      </ctx.ui.SettingsSection>
+
+      <ctx.ui.SettingsSection title={ctx.t("settings.version.title")}>
+        <ctx.ui.SettingsRow id="quota-version" title={ctx.t("settings.version.label")} description={pkg.version}>
+          <span />
         </ctx.ui.SettingsRow>
       </ctx.ui.SettingsSection>
     </ctx.ui.SettingsLayout>
