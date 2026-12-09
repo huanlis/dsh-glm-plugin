@@ -1,0 +1,6 @@
+# dsh-glm-plugin bundle patch：作为 bundle 层安装时把插件行插入 profile。
+# host 半 = 包默认导出 lib/index.js（注册 /api/glm-quota/* 供数路由）；
+# client 半 = 由 web app 的 dsh.client 标记扫描 lib/client.js。
+- insert:
+    - id: glm-quota
+      name: dsh-glm-plugin

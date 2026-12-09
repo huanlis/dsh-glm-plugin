@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "GLM quota",
+    "description": "Open it from the right sidebar \"+\" → \"GLM quota\", or click the \"GLM xx%\" pill in the session header. Shows Zhipu GLM Coding Plan (China site, bigmodel.cn): an overview donut per plan, each plan's window limits (5-hour / weekly credits, …) with reset countdowns, and today / 7-day / 30-day token usage, cache hit rate, trend line charts (hourly / daily) and a per-model breakdown. China site only; it stores no key and reuses ZAI_CODING_CN_API_KEY from the zai-coding-cn provider in Settings → Models. Team plans need organization / project in Settings → GLM quota. The international z.ai site and other providers are not supported.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "GLM 额度",
+    "description": "在右侧栏「+」→「GLM 额度」打开，或点会话头「GLM xx%」徽标。展示智谱 GLM Coding Plan 国内站（bigmodel.cn）的总览环形图、每个套餐的 5 小时 / 每周等窗口限额与重置倒计时，以及今天 / 7 天 / 30 天的 Token 用量、缓存命中率、趋势折线图（按小时 / 按天）与按模型分解。仅支持国内站，不保存 Key——复用「设置 → 模型」中 zai-coding-cn 提供商已配置的 ZAI_CODING_CN_API_KEY；团队套餐需在「设置 → GLM 额度」填 organization / project。国际站 z.ai 及其它提供商暂不支持。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

@@ -1,132 +1,87 @@
-# opencode-glm-plugin
+# dsh-glm-plugin · GLM quota
 
-[简体中文](https://github.com/huanlis/opencode-glm-plugin/blob/main/README.md) | **English**
+[简体中文](README.md) | **English**
 
-npm: <https://www.npmjs.com/package/opencode-glm-plugin> · License: MIT
+A DeepSeek Harness (DSH) plugin: view the quota and usage trends of **Zhipu GLM Coding Plan (China site, bigmodel.cn)** in the right sidebar.
 
-Source and issues: <https://github.com/huanlis/opencode-glm-plugin>
+> China site only: `zai-coding-cn` (`open.bigmodel.cn`). The API key is reused from the **`zai-coding-cn`** provider already configured in **Settings → Models** — nothing to enter twice.
 
-A quota panel for the GLM Coding Plan (Zhipu AI), as an OpenCode Desktop plugin.
+![GLM quota panel: overview, personal plan, team plan](assets/panel.en.png)
 
-It adds a **GLM Quota** tab to the right sidebar of the desktop GUI. Tabs at the top switch between **Overview / Personal plan / Team plan**: the overview shows each plan's progress and usage trend as donut and line charts, and every plan gets its own page with limit progress bars, reset countdowns, and its own usage for today and the last 7 / 30 days (tokens, cache hit rate, breakdown by model). It also adds a sidebar + menu launcher and a titlebar usage pill (hover for each plan's percentage, click to open the panel).
+## Features
 
-![GLM quota panel: overview, personal plan, team plan](https://raw.githubusercontent.com/huanlis/opencode-glm-plugin/main/assets/panel-tabs.en.png)
+- **Right sidebar "GLM quota" tab** with `Overview / Personal / Team` tabs.
+  - Overview: a donut per plan plus account-wide usage trends for today and the last 7 days.
+  - Plan pages: progress bars for each window (5-hour credits, weekly credits, …), used/total and reset countdown; today / 7-day / 30-day token usage, cache hit rate, a trend line chart (hourly / daily) and a per-model breakdown.
+- **Session-header usage pill** (`GLM 10% / 8%`) that opens the panel.
+- **Settings page** with the scope/dependency explanation, live key status, and the team plan `organization` / `project` fields (expanded by default).
+- Follows the DSH light/dark theme via `--dsw-alias-*` tokens.
+
+![Settings · GLM quota](assets/settings.en.png)
+
+## Scope and dependency (important)
+
+- China site only: Zhipu GLM Coding Plan on `bigmodel.cn`. The international `z.ai` site and other providers are not supported.
+- The plugin stores **no key**. It reuses the credential already configured for the **`zai-coding-cn`** provider in **Settings → Models** (default reference `ZAI_CODING_CN_API_KEY`). Configure that provider first.
 
 ## Install
 
-```sh
-opencode plugin add opencode-glm-plugin@latest
-```
+Requires DeepSeek Harness `^0.2.3-alpha.2` (Desktop or Web).
 
-Or add it to the global `~/.config/opencode/opencode.json` directly:
+- **From npm (recommended)**: in Plugins, choose Add plugin and enter `dsh-glm-plugin` (or `dsh-glm-plugin@latest`); equivalent to `plugin_manager install_bundle`.
+- **From a local directory (development)**: add this repository directory as a plugin, or point `plugin_manager install_bundle` at it.
 
-```json
-{
-  "plugins": ["opencode-glm-plugin@latest"]
-}
-```
+Then open it from the right sidebar "+" → "GLM quota", or click the `GLM xx%` pill in the session header. Settings → GLM quota shows status and team parameters.
 
-Settings can also be finished in the desktop app under **Settings → GLM Quota**: organization ID, project ID and plan type, effective at once; "Save & verify" fetches quotas with the current config so you can see it works, and a link next to the organization ID opens the console's organization page. Advanced options like the `plans` array stay in opencode.json.
+## Before use: configure the model provider
 
-`@latest` makes OpenCode check for updates on startup (once every 24 hours); a bare package name stays on the installed version.
+In **Settings → Models**, configure `zai-coding-cn` (Zhipu China Coding Plan) and fill in its API key. The plugin reuses it automatically.
 
-Then open the desktop app: it shows up under **Settings → Extensions → Plugins**. Open the panel from the sidebar **+ menu → GLM Quota**, or by clicking the titlebar pill.
+- No key configured: the panel shows "No GLM key found" and the settings page guides you.
+- Team plan: fill `organization` / `project` in the plugin settings page (leave empty for personal plans).
+- Leave plan type on "Auto" (the plugin discovers personal/team plans via `type=1 / 2`).
 
-> If you previously loaded it from a local directory (`file://…/opencode-glm-plugin`), remove that entry from `plugins` before adding the npm package, so the same plugin is not loaded twice.
-
-The API key is read automatically from OpenCode's stored credentials (`zhipuai-coding-plan` in `~/.local/share/opencode/auth.json`); it can also come from the `GLM_API_KEY` environment variable or the plugin options.
-
-## Options
-
-```json
-{
-  "plugins": [
-    {
-      "package": "opencode-glm-plugin@latest",
-      "options": {
-        "apiKey": "optional, overrides auth.json",
-        "baseUrl": "optional, defaults to https://open.bigmodel.cn; https://api.z.ai for the international edition",
-        "organization": "org-xxx, required by the newer credit-based plans",
-        "project": "proj_xxx, required by the newer credit-based plans",
-        "planType": 1
-      }
-    }
-  ]
-}
-```
-
-`planType`: the plan-type query for the newer credit-based plans (1 personal / 2 team). If the panel says "No quota data returned", copy the `bigmodel-organization` / `bigmodel-project` headers and the `type` parameter from the `quota/limit` request in the bigmodel.cn console (DevTools) into these options.
-
-### Multiple plans
-
-When an account has both a personal and a team plan, the plugin finds and shows them all automatically: it queries `type=1` and `type=2` with the current configuration (personal first, then team; any other configured `planType` is queried too), ignores empty responses, and never shows the same plan twice. The team plan needs the `organization` / `project` pair above; the personal plan needs no extra configuration.
-
-`organization` is the console's organization ID (「组织ID」) and `project` is the team project's project ID (「项目ID」). Both are on the [organization management page](https://bigmodel.cn/usercenter/proj-mgmt/org-mgmt) — switch to the team's organization at the top left first:
-
-![Organization ID and project ID on the console's organization management page](https://raw.githubusercontent.com/huanlis/opencode-glm-plugin/main/assets/org-mgmt.png)
-
-For full control (several teams, custom names, or only some plans), list them explicitly in a `plans` array. When it is set, nothing is discovered automatically:
-
-```json
-{
-  "options": {
-    "plans": [
-      { "label": "Personal", "planType": 1 },
-      { "label": "Team", "planType": 2, "organization": "org-xxx", "project": "proj_xxx" }
-    ]
-  }
-}
-```
-
-Each entry takes `label` / `planType` / `organization` / `project`; fields you leave out inherit the top-level options. The list is queried exactly as written, and plans that come back empty or failed are still shown so the problem is visible.
-
-Note: usage is fetched per plan — today / 7 days / 30 days on a plan page is that plan's own data, while the overview shows the sum of all plans (labelled "Account-wide"). The usage API does not report call counts, so the panel shows tokens and the cache hit rate instead.
-
-The plugin reloads automatically after its options change; no need to restart the app.
+Optionally, the environment variable `GLM_API_KEY` (or `ZHIPU_CODING_PLAN_API_KEY`) is used as a fallback.
 
 ## Data sources
 
 - `GET {base}/api/monitor/usage/quota/limit` — plan window limits and reset times
-- `GET {base}/api/monitor/token-usage/usage-detail?startTime=&endTime=&type=&usageType=MODEL` — per-plan usage series (personal `type=1`, team `type=3`), per-model totals and the cache hit rate
+- `GET {base}/api/monitor/token-usage/usage-detail?startTime=&endTime=&type=&usageType=MODEL` — per-plan usage series, per-model totals and cache hit rate
 
-The two endpoints number the plans differently: `planType` in the options keeps the quota endpoint's meaning (1 personal / 2 team), and the plugin maps team to `type=3` when it fetches usage; the quota endpoint's `type=2` is the enterprise aggregate on the usage endpoint (main accounts only).
-
-Authentication: `Authorization: <raw key>` (no Bearer prefix).
-
-## Compatibility
-
-- Built for OpenCode Desktop **2.4.x** (`@opencode/plugin` pinned to 2.4.1).
-- The GUI plugin API is still marked experimental; update the plugin after a major desktop upgrade.
-- Only the official GLM Coding Plan from Zhipu AI is supported; third-party relays and unofficial billing channels have no matching usage API.
+`{base}` is `https://open.bigmodel.cn`; auth uses `Authorization: <raw key>`. Personal/team plans are discovered via `type=1 / 2` and de-duplicated by structure.
 
 ## Architecture
 
-- `src/index.ts` — the server half (declares the plugin id only)
-- `src/gui.tsx` — the `./gui-experimental` entry: the window runs `setup`, the Electron main process runs `main`
-- `src/gui/main.ts` — fetches and caches data in the main process (Node fetch, no CORS) and hands it to the window through the `Ipc` contract
-- `src/gui/window.tsx` — registers the Panel / MenuItem / TitlebarItem, 5-minute auto refresh
-- `src/gui/panel.tsx` — the quota panel UI (Solid): progress bars, countdowns, SVG charts
+- `lib/index.js` — Host half: resolves the `zai-coding-cn` credential (`ctx.credentials`) and serves `/api/glm-quota/{snapshot,state,config}` with a 90s cache.
+- `lib/bigmodel.js` — data layer (limits + usage, Node `fetch`, no CORS).
+- `lib/client.js` — Client half (browser React): right-sidebar tab, header pill, settings page, i18n, styles.
+- `cordis.patch.yml` — inserts the plugin row as a bundle; `dsh.client` declares the browser half.
+- The key is used only in the Host process and never reaches the browser; the client only shows whether it is configured.
+
+## Compatibility and limitations
+
+- Built for DSH `^0.2.3-alpha.2`; the right-sidebar tab API is still alpha, so re-check after major upgrades.
+- China site only; `z.ai`, Volcano Ark CodePlan, Magpie and other providers are not handled.
+- The right sidebar is per-session; no session means no panel.
+- Team plans need a correct `organization` / `project`.
 
 ## Development
 
-```sh
-npm install
-npm run dev      # vite build --watch, hot-reloads in the window after changes
-npm run smoke    # evaluates the bundle with host stubs and runs the real data path
-npm run typecheck
+```text
+dsh-glm-plugin/
+├─ package.json          # dsh.bundle.patch + dsh.client + engines.dsh
+├─ cordis.patch.yml      # inserts the plugin row
+├─ lib/index.js          # Host half
+├─ lib/bigmodel.js       # data layer
+├─ lib/client.js         # Client half (hand-written browser module, no build)
+├─ locale/{zh,en}.json   # Plugin Manager metadata
+├─ assets/               # README screenshots
+├─ docs/DETAIL.md        # detail page
+└─ icon.svg
 ```
 
-To load it from a local directory while developing, put `"file://E:/opencodeProject/opencode-glm-plugin"` in `plugins`; `npm run dev` hot-reloads after code changes.
+After editing `lib/*.js`, call `plugin_manager set_plugin({ target: 'include:glm-quota', enabled: true })` to reload; hard-refresh the browser to see the new UI.
 
-## Publishing
-
-```sh
-npm whoami       # confirm you are logged in first
-npm run check    # typecheck + build + smoke
-npm publish      # prepack runs typecheck and build again
-```
-
-`files` only ships `src` and `dist`; `prepack` keeps `dist/gui-experimental.cjs` in the tarball up to date.
 
 ## License
 

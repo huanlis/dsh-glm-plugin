@@ -1,132 +1,87 @@
-# opencode-glm-plugin
+# dsh-glm-plugin · GLM 额度
 
-**简体中文** | [English](https://github.com/huanlis/opencode-glm-plugin/blob/main/README.en.md)
+**简体中文** | [English](README.en.md)
 
-npm：<https://www.npmjs.com/package/opencode-glm-plugin> · License：MIT
+DeepSeek Harness（DSH）插件：在右侧栏查看**智谱 GLM Coding Plan 国内站（bigmodel.cn）**的套餐额度与用量趋势。
 
-源码与 issue：<https://github.com/huanlis/opencode-glm-plugin>
+> 仅支持国内站 `zai-coding-cn`（`open.bigmodel.cn`）。Key 直接复用「设置 → 模型」中该提供商已配置的 Key，**无需二次填写**。
 
-GLM Coding Plan（智谱）额度面板，OpenCode Desktop 插件。
+![GLM 额度面板：总览 / 个人套餐 / 团队套餐](assets/panel.zh.png)
 
-在桌面端 GUI 的右侧边栏添加「GLM 额度」标签页：顶部「总览 / 个人套餐 / 团队套餐」页签切换，总览用环形图与曲线图展示各套餐进度和用量趋势；每个套餐有独立页面，含限额进度条、重置倒计时、该套餐自己的今天 / 最近 7 天 / 30 天用量（Token、缓存命中率、按模型分解）。另附侧边栏 + 菜单启动项与标题栏用量徽标（悬停显示各套餐百分比，点击打开面板）。
+## 功能
 
-![GLM 额度面板：总览 / 个人套餐 / 团队套餐](https://raw.githubusercontent.com/huanlis/opencode-glm-plugin/main/assets/panel-tabs.png)
+- **右侧栏「GLM 额度」页签**：`总览 / 个人套餐 / 团队套餐` 分页。
+  - 总览：每个套餐的额度环形图 + 账号总用量的今天 / 最近 7 天趋势。
+  - 套餐页：每个窗口（5 小时积分、每周积分等）的进度条、已用/总额、重置倒计时；今天 / 7 天 / 30 天的 Token 用量、缓存命中率、趋势折线图（按小时 / 按天）与按模型分解。
+- **会话头用量徽标**：显示 `GLM 10% / 8%`，点击打开额度面板。
+- **设置页「GLM 额度」**：说明适用范围与依赖、实时检测 Key 状态；团队套餐的 `organization` / `project`（默认展开）。
+- 主题跟随 DSH 明暗色（使用 `--dsw-alias-*` token）。
+
+![设置 · GLM 额度](assets/settings.zh.png)
+
+## 适用范围与依赖（重要）
+
+- 仅支持**智谱 GLM Coding Plan 国内站**（`bigmodel.cn`）；国际站 `z.ai` 及其它提供商暂不支持。
+- 本插件**不保存 Key**，而是复用「设置 → 模型」里 **`zai-coding-cn`** 提供商已配置的凭据（默认引用名 `ZAI_CODING_CN_API_KEY`）。请先在那里添加并填好该提供商。
 
 ## 安装
 
-```sh
-opencode plugin add opencode-glm-plugin@latest
-```
+要求：DeepSeek Harness `^0.2.3-alpha.2`（桌面端或 Web 端）。
 
-也可以直接写进全局 `~/.config/opencode/opencode.json`：
+- **从 npm 安装（推荐）**：打开 Plugins 页面「添加插件」，输入 `dsh-glm-plugin`（或 `dsh-glm-plugin@latest`）；等价于 `plugin_manager install_bundle`。
+- **本地目录安装（开发）**：在 Plugins 页面「添加插件」选择本仓库目录，或让 Agent 用 `plugin_manager install_bundle` 指向该目录。
 
-```json
-{
-  "plugins": ["opencode-glm-plugin@latest"]
-}
-```
+安装后：右栏「+」→「GLM 额度」，或点会话头 `GLM xx%` 徽标；设置 → GLM 额度 查看状态与团队参数。
 
-配置还可以在桌面端 **设置 → GLM 额度** 页完成：组织 ID、项目 ID、套餐类型，保存即生效，无需重启；「保存并验证」会按当前配置实际拉一次额度，当场确认配置是否正确，组织 ID 旁有控制台「组织管理」页的直达链接。`plans` 数组等高级配置仍在 opencode.json。
+## 使用前：配好模型提供商
 
-`@latest` 让 OpenCode 在启动时检查更新（每 24 小时一次）；只写包名则会停在已安装的版本。
+在 **设置 → 模型** 中配置 `zai-coding-cn`（智谱国内 Coding Plan）并填入 API Key。插件会自动复用它查询额度。
 
-装好后打开桌面端：**Settings → Extensions → Plugins** 里能看到它，侧边栏 **+ 菜单 → GLM 额度**，或点标题栏徽标。
+- 若未配置 Key：面板会提示「未找到 GLM Key」，设置页也会给出引导。
+- 团队套餐：在插件设置页填 `organization` / `project`（个人套餐留空即可）。
+- 套餐类型选「自动」即可（插件会按 `type=1 / 2` 自动发现个人/团队套餐）。
 
-> 如果之前用本地目录（`file://…/opencode-glm-plugin`）加载过，先把那一项从 `plugins` 里删掉，再添加 npm 包，避免同一个插件被加载两次。
-
-API Key 自动从 OpenCode 登录凭据读取（`~/.local/share/opencode/auth.json` 的 `zhipuai-coding-plan`），也可用环境变量 `GLM_API_KEY` 或插件 options 覆盖。
-
-## Options
-
-```json
-{
-  "plugins": [
-    {
-      "package": "opencode-glm-plugin@latest",
-      "options": {
-        "apiKey": "可选，覆盖 auth.json",
-        "baseUrl": "可选，默认 https://open.bigmodel.cn；国际版 https://api.z.ai",
-        "organization": "org-xxx，新版积分套餐需要",
-        "project": "proj_xxx，新版积分套餐需要",
-        "planType": 1
-      }
-    }
-  ]
-}
-```
-
-`planType`：新版积分套餐查询参数（1 个人 / 2 团队）。若面板提示「服务端未返回额度数据」，请到 bigmodel.cn 控制台（DevTools 里 `quota/limit` 请求）抄下 `bigmodel-organization` / `bigmodel-project` 头与 `type` 参数填入。
-
-### 多套餐
-
-账号下同时有个人套餐和团队套餐时，插件会自动把它们都查出来分组显示：用当前配置分别请求 `type=1` 和 `type=2`（个人在前、团队在后；配置了其他 `planType` 值时一并查询），返回空的结果自动忽略，同一个套餐只显示一份。团队套餐需要上面那组 `organization` / `project`，个人套餐无需额外配置。
-
-`organization` 填控制台里的「组织ID」，`project` 填团队项目的「项目ID」，都在[组织管理页](https://bigmodel.cn/usercenter/proj-mgmt/org-mgmt)查看（页面左上角先切换到团队所在组织）：
-
-![在控制台组织管理页查看组织ID与项目ID](https://raw.githubusercontent.com/huanlis/opencode-glm-plugin/main/assets/org-mgmt.png)
-
-需要精确控制时（多个团队、自定义名称、只看某个套餐），用 `plans` 数组显式列出，写了它就不再自动发现：
-
-```json
-{
-  "options": {
-    "plans": [
-      { "label": "个人", "planType": 1 },
-      { "label": "团队", "planType": 2, "organization": "org-xxx", "project": "proj_xxx" }
-    ]
-  }
-}
-```
-
-每项可写 `label` / `planType` / `organization` / `project`，未写的字段继承顶层 options；列表严格按条目查询，空或失败的套餐也会显示出来方便排查。
-
-注意：用量按套餐分别取数——每个套餐页的今天 / 7 天 / 30 天是该套餐自己的数据，总览页显示各套餐合计（标注「账号总用量」）。用量接口不返回调用次数，面板展示 Token 与缓存命中率。
-
-修改 options 后插件会自动重载，不需要重启应用。
+可选：也可用环境变量兜底 —— `GLM_API_KEY`（或 `ZHIPU_CODING_PLAN_API_KEY`）。
 
 ## 数据源
 
-- `GET {base}/api/monitor/usage/quota/limit` — 套餐窗口限额与重置时间
-- `GET {base}/api/monitor/token-usage/usage-detail?startTime=&endTime=&type=&usageType=MODEL` — 按套餐的用量序列（个人 `type=1`，团队 `type=3`）、按模型汇总与缓存命中率
+- `GET {base}/api/monitor/usage/quota/limit` —— 套餐窗口限额与重置时间
+- `GET {base}/api/monitor/token-usage/usage-detail?startTime=&endTime=&type=&usageType=MODEL` —— 按套餐的用量序列、按模型汇总与缓存命中率
 
-两个接口的 type 编号不同：options 里的 `planType` 沿用额度接口的语义（1 个人 / 2 团队），查用量时插件内部把团队换算成 `type=3`；额度接口的 `type=2` 在用量接口里是企业汇总（只有企业主账号可查）。
-
-鉴权：`Authorization: <裸 key>`（无 Bearer 前缀）。
-
-## 兼容性
-
-- 面向 OpenCode Desktop **2.4.x**（`@opencode/plugin` 固定 2.4.1）构建。
-- GUI 插件 API 仍标注 experimental，桌面端大版本升级后建议先更新插件。
-- 只支持智谱官方的 GLM Coding Plan 套餐；第三方中转或非官方计费渠道没有对应的用量接口。
+其中 `{base}` 为 `https://open.bigmodel.cn`；鉴权使用 `Authorization: <裸 Key>`。个人 / 团队套餐分别以 `type=1 / 2` 自动发现并按结构去重。
 
 ## 架构
 
-- `src/index.ts` — server 半部（仅声明插件 id）
-- `src/gui.tsx` — `./gui-experimental` 入口，窗口跑 `setup`、Electron 主进程跑 `main`
-- `src/gui/main.ts` — 主进程拉取并缓存数据（Node fetch 无 CORS），经 `Ipc` 契约给窗口
-- `src/gui/window.tsx` — 注册 Panel / MenuItem / TitlebarItem，5 分钟自动刷新
-- `src/gui/panel.tsx` — 额度面板 UI（Solid），进度条 / 倒计时 / SVG 趋势图
+- `lib/index.js` —— Host 半：解析 `zai-coding-cn` 的凭据（`ctx.credentials`），注册 `/api/glm-quota/{snapshot,state,config}` 供数路由，90s 缓存。
+- `lib/bigmodel.js` —— 数据层（限额 + 用量，Node `fetch`，无 CORS）。
+- `lib/client.js` —— Client 半（浏览器 React）：注册右侧栏页签、会话头徽标、设置页、i18n、样式。
+- `cordis.patch.yml` —— 作为 bundle 插入插件行；`dsh.client` 声明浏览器半。
+- Key 只在 Host 进程使用，绝不下发到浏览器；客户端仅显示「是否已配置」。
+
+## 兼容性与已知限制
+
+- 面向 DSH `^0.2.3-alpha.2` 构建；右侧栏页签 API 仍属 alpha，升级大版本后建议回归。
+- 仅国内站；国际站 `z.ai`、方舟 CodePlan、Magpie 等其它 provider 不处理。
+- 右侧栏为会话维度，没有会话时不显示面板。
+- 团队套餐需正确填写 `organization` / `project`。
 
 ## 开发
 
-```sh
-npm install
-npm run dev      # vite build --watch，改动后窗口内热重载
-npm run smoke    # 用宿主 stub 评估 bundle 并跑真实数据链路
-npm run typecheck
+```text
+dsh-glm-plugin/
+├─ package.json          # dsh.bundle.patch + dsh.client + engines.dsh
+├─ cordis.patch.yml      # 插入插件行
+├─ lib/index.js          # Host 半
+├─ lib/bigmodel.js       # 数据层
+├─ lib/client.js         # Client 半（无构建，直接手写浏览器模块）
+├─ locale/{zh,en}.json   # Plugin Manager 展示元数据
+├─ assets/               # README 截图
+├─ docs/DETAIL.md        # 详情页
+└─ icon.svg
 ```
 
-本地目录加载（开发时）：在 `plugins` 里写 `"file://E:/opencodeProject/opencode-glm-plugin"`，改完代码 `npm run dev` 会热重载。
+改完 `lib/*.js` 后，对已安装的插件调用 `plugin_manager set_plugin({ target: 'include:glm-quota', enabled: true })` 触发重载；浏览器端硬刷新即可看到最新 UI。
 
-## 发布
-
-```sh
-npm whoami       # 先确认已登录
-npm run check    # typecheck + build + smoke
-npm publish      # prepack 会再跑一遍 typecheck 和 build
-```
-
-`files` 只带 `src` 和 `dist`，`prepack` 保证 tarball 里的 `dist/gui-experimental.cjs` 是最新构建产物。
 
 ## License
 
