@@ -6,6 +6,8 @@ A DeepSeek Harness (DSH) plugin: view the quota and usage trends of **Zhipu GLM 
 
 > China site only: `zai-coding-cn` (`open.bigmodel.cn`). The API key is reused from the **`zai-coding-cn`** provider already configured in **Settings → Models** — nothing to enter twice.
 
+> **Upgrading from DSH 0.2.x to 0.3.0?** Update the plugin to `1.0.1` (or newer). Version `1.0.0` declares `engines.dsh: ^0.2.3-alpha.2`, which by SemVer excludes `0.3.0`, so DSH refuses to load it as incompatible.
+
 ![GLM quota panel: overview, personal plan, team plan](assets/panel.en.png)
 
 ## Features
@@ -26,7 +28,7 @@ A DeepSeek Harness (DSH) plugin: view the quota and usage trends of **Zhipu GLM 
 
 ## Install
 
-Requires DeepSeek Harness `^0.2.3-alpha.2` (Desktop or Web).
+Requires DeepSeek Harness `^0.3.0-rc.1` (Desktop or Web).
 
 - **From npm (recommended)**: in Plugins, choose Add plugin and enter `dsh-glm-plugin` (or `dsh-glm-plugin@latest`); equivalent to `plugin_manager install_bundle`.
 - **From a local directory (development)**: add this repository directory as a plugin, or point `plugin_manager install_bundle` at it.
@@ -60,10 +62,15 @@ Optionally, the environment variable `GLM_API_KEY` (or `ZHIPU_CODING_PLAN_API_KE
 
 ## Compatibility and limitations
 
-- Built for DSH `^0.2.3-alpha.2`; the right-sidebar tab API is still alpha, so re-check after major upgrades.
+- Supported DSH versions: `^0.3.0-rc.1` (i.e. `>=0.3.0-rc.1 <0.4.0`). `0.2.x` is no longer supported, and the old plugin is refused by DSH.
+- The right-sidebar tab API is still alpha, so re-check after a major upgrade (such as `0.4.x`).
 - China site only; `z.ai`, Volcano Ark CodePlan, Magpie and other providers are not handled.
 - The right sidebar is per-session; no session means no panel.
 - Team plans need a correct `organization` / `project`.
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md). The latest `1.0.1` is a DSH `0.3.0` compatibility fix (widening `engines.dsh` to `^0.3.0-rc.1`).
 
 ## Development
 

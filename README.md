@@ -6,6 +6,8 @@ DeepSeek Harness（DSH）插件：在右侧栏查看**智谱 GLM Coding Plan 国
 
 > 仅支持国内站 `zai-coding-cn`（`open.bigmodel.cn`）。Key 直接复用「设置 → 模型」中该提供商已配置的 Key，**无需二次填写**。
 
+> **从 DSH 0.2.x 升级到 0.3.0 的用户**：请更新插件到 `1.0.1`（或更新）。旧版 `1.0.0` 的 `engines.dsh` 为 `^0.2.3-alpha.2`，按 SemVer 不含 `0.3.0`，会被 DSH 判为版本不兼容而拒绝加载。
+
 ![GLM 额度面板：总览 / 个人套餐 / 团队套餐](assets/panel.zh.png)
 
 ## 功能
@@ -26,7 +28,7 @@ DeepSeek Harness（DSH）插件：在右侧栏查看**智谱 GLM Coding Plan 国
 
 ## 安装
 
-要求：DeepSeek Harness `^0.2.3-alpha.2`（桌面端或 Web 端）。
+要求：DeepSeek Harness `^0.3.0-rc.1`（桌面端或 Web 端）。
 
 - **从 npm 安装（推荐）**：打开 Plugins 页面「添加插件」，输入 `dsh-glm-plugin`（或 `dsh-glm-plugin@latest`）；等价于 `plugin_manager install_bundle`。
 - **本地目录安装（开发）**：在 Plugins 页面「添加插件」选择本仓库目录，或让 Agent 用 `plugin_manager install_bundle` 指向该目录。
@@ -60,10 +62,15 @@ DeepSeek Harness（DSH）插件：在右侧栏查看**智谱 GLM Coding Plan 国
 
 ## 兼容性与已知限制
 
-- 面向 DSH `^0.2.3-alpha.2` 构建；右侧栏页签 API 仍属 alpha，升级大版本后建议回归。
+- 支持的 DSH 版本：`^0.3.0-rc.1`（即 `>=0.3.0-rc.1 <0.4.0`）。`0.2.x` 已不再支持，旧版插件会被 DSH 拒绝加载。
+- 右侧栏页签 API 仍属 alpha，升级大版本（如 `0.4.x`）后建议回归验证。
 - 仅国内站；国际站 `z.ai`、方舟 CodePlan、Magpie 等其它 provider 不处理。
 - 右侧栏为会话维度，没有会话时不显示面板。
 - 团队套餐需正确填写 `organization` / `project`。
+
+## 更新日志
+
+见 [CHANGELOG.md](CHANGELOG.md)。最近的 `1.0.1` 为 DSH `0.3.0` 兼容性修复（放宽 `engines.dsh` 到 `^0.3.0-rc.1`）。
 
 ## 开发
 

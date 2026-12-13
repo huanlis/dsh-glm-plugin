@@ -2,6 +2,21 @@
 
 本插件遵循 [Keep a Changelog](https://keepachangelog.com/) 与语义化版本。
 
+## [1.0.1] - 2026-12-13
+
+适配 DeepSeek Harness `0.3.0`（`0.3.0-rc.1`）。
+
+### Fixed
+- DSH 从 0.2.x 升级到 0.3.0 后插件被拒绝加载：`engines.dsh` 原为 `^0.2.3-alpha.2`，按 SemVer 不含 `0.3.0`，DSH 因版本不兼容跳过该 bundle。现放宽到 `^0.3.0-rc.1`。
+- `/api/glm-quota/state` 上报的版本号与包版本不一致（原上报 `0.1.0`），现同步为 `1.0.1`。
+
+### Changed
+- `engines.dsh`：`^0.2.3-alpha.2` → `^0.3.0-rc.1`（支持 `0.3.x`，不再支持 `0.2.x`）。
+- 已对照 `0.3.0-rc.1` 校验所用接口（`credentials`、`configEditor`、`webServer`、`sidebarRightTabs` / `sidebarRight`、相关 slots，以及 `__ModuleLoader__` 客户端模块格式）均兼容，无需改动业务代码。
+
+### Upgrade
+- 从 `1.0.0` 升级：更新到 `1.0.1` 后重载插件（或重启 profile），浏览器硬刷新即可恢复。
+
 ## [1.0.0] - 2026-12-08
 
 首个可发布版本（迁移自 opencode-glm-plugin）。
