@@ -1,6 +1,6 @@
 {
   "name": "dsh-glm-plugin",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "GLM 额度：智谱 GLM Coding Plan 国内站（bigmodel.cn）额度面板，复用 DeepSeek Harness「设置→模型」中 zai-coding-cn 提供商已配置的 Key。",
   "author": "huanlis",
   "repository": {

@@ -6,7 +6,7 @@ A DeepSeek Harness (DSH) plugin: view the quota and usage trends of **Zhipu GLM 
 
 > China site only: `zai-coding-cn` (`open.bigmodel.cn`). The API key is reused from the **`zai-coding-cn`** provider already configured in **Settings → Models** — nothing to enter twice.
 
-> **Upgrading from DSH 0.2.x to 0.3.0?** Update the plugin to `1.0.1` (or newer). Version `1.0.0` declares `engines.dsh: ^0.2.3-alpha.2`, which by SemVer excludes `0.3.0`, so DSH refuses to load it as incompatible.
+> **Upgrading from DSH 0.2.x to 0.3.0?** Update the plugin to `1.1.0` (or newer). Version `1.0.0` declares `engines.dsh: ^0.2.3-alpha.2`, which by SemVer excludes `0.3.0`, so DSH refuses to load it as incompatible. See the [upgrade guide](docs/UPGRADE-1.1.0.md).
 
 ![GLM quota panel: overview, personal plan, team plan](assets/panel.en.png)
 
@@ -70,7 +70,7 @@ Optionally, the environment variable `GLM_API_KEY` (or `ZHIPU_CODING_PLAN_API_KE
 
 ## Changelog
 
-See [CHANGELOG.md](CHANGELOG.md). The latest `1.0.1` is a DSH `0.3.0` compatibility fix (widening `engines.dsh` to `^0.3.0-rc.1`).
+See [CHANGELOG.md](CHANGELOG.md). The latest `1.1.0` is a DSH `0.3.0` compatibility fix (widening `engines.dsh` to `^0.3.0-rc.1`) with an [upgrade guide](docs/UPGRADE-1.1.0.md).
 
 ## Development
 

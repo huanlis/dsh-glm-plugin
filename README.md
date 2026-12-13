@@ -6,7 +6,7 @@ DeepSeek Harness（DSH）插件：在右侧栏查看**智谱 GLM Coding Plan 国
 
 > 仅支持国内站 `zai-coding-cn`（`open.bigmodel.cn`）。Key 直接复用「设置 → 模型」中该提供商已配置的 Key，**无需二次填写**。
 
-> **从 DSH 0.2.x 升级到 0.3.0 的用户**：请更新插件到 `1.0.1`（或更新）。旧版 `1.0.0` 的 `engines.dsh` 为 `^0.2.3-alpha.2`，按 SemVer 不含 `0.3.0`，会被 DSH 判为版本不兼容而拒绝加载。
+> **从 DSH 0.2.x 升级到 0.3.0 的用户**：请更新插件到 `1.1.0`（或更新）。旧版 `1.0.0` 的 `engines.dsh` 为 `^0.2.3-alpha.2`，按 SemVer 不含 `0.3.0`，会被 DSH 判为版本不兼容而拒绝加载。详细步骤见 [升级指南](docs/UPGRADE-1.1.0.md)。
 
 ![GLM 额度面板：总览 / 个人套餐 / 团队套餐](assets/panel.zh.png)
 
@@ -70,7 +70,7 @@ DeepSeek Harness（DSH）插件：在右侧栏查看**智谱 GLM Coding Plan 国
 
 ## 更新日志
 
-见 [CHANGELOG.md](CHANGELOG.md)。最近的 `1.0.1` 为 DSH `0.3.0` 兼容性修复（放宽 `engines.dsh` 到 `^0.3.0-rc.1`）。
+见 [CHANGELOG.md](CHANGELOG.md)。最近的 `1.1.0` 为 DSH `0.3.0` 兼容性修复（放宽 `engines.dsh` 到 `^0.3.0-rc.1`），并附 [升级指南](docs/UPGRADE-1.1.0.md)。
 
 ## 开发
 
